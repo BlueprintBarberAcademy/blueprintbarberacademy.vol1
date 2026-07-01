@@ -57,11 +57,11 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { name, email, review, theme, rating } = body;
 
-    if (!name || !email || !review) {
+    if (!name || !review) {
       return NextResponse.json({ error: 'Будь ласка, заповніть усі поля.' }, { status: 400 });
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanEmail = email ? email.trim().toLowerCase() : '';
 
     // Construct the structured JSON string to store in the 'review' text column
     const reviewData = {

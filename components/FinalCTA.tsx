@@ -28,7 +28,7 @@ const masterclasses = [
 export default function FinalCTA() {
   const [reviews, setReviews] = useState<any[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(true);
-  const [formData, setFormData] = useState({ name: '', email: '', review: '', theme: '', rating: 5 });
+  const [formData, setFormData] = useState({ name: '', review: '', theme: '', rating: 5 });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
 
@@ -54,8 +54,8 @@ export default function FinalCTA() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.review.trim() || !formData.theme.trim()) {
-      setStatus({ type: 'error', message: 'Please fill in all fields (Name, Email, Theme, Review).' });
+    if (!formData.name.trim() || !formData.review.trim() || !formData.theme.trim()) {
+      setStatus({ type: 'error', message: 'Please fill in all fields (Name, Theme, Review).' });
       return;
     }
 
@@ -85,7 +85,7 @@ export default function FinalCTA() {
           created_at: new Date().toISOString(),
         };
         setReviews(prev => [newReview, ...prev]);
-        setFormData({ name: '', email: '', review: '', theme: '', rating: 5 });
+        setFormData({ name: '', review: '', theme: '', rating: 5 });
       }
     } catch (err) {
       console.error('Submit error:', err);
@@ -229,22 +229,6 @@ export default function FinalCTA() {
 
                       <div>
                         <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
-                          Your Email
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          placeholder="your@email.com"
-                          value={formData.email}
-                          onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                          className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2 items-end">
-                      <div>
-                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
                           Theme
                         </label>
                         <input
@@ -267,25 +251,25 @@ export default function FinalCTA() {
                           <option value="Physical Service" />
                         </datalist>
                       </div>
+                    </div>
 
-                      <div className="flex flex-col justify-end h-full">
-                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
-                          Rating
-                        </label>
-                        <div className="flex items-center gap-1 py-1">
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <button
-                              key={star}
-                              type="button"
-                              onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
-                              className="text-xl transition-all duration-150 hover:scale-110 focus:outline-none leading-none"
-                            >
-                              <span className={star <= formData.rating ? 'text-accent' : 'text-foreground/25'}>
-                                ★
-                              </span>
-                            </button>
-                          ))}
-                        </div>
+                    <div>
+                      <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                        Rating
+                      </label>
+                      <div className="flex items-center gap-1 py-1">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
+                            className="text-xl transition-all duration-150 hover:scale-110 focus:outline-none leading-none"
+                          >
+                            <span className={star <= formData.rating ? 'text-accent' : 'text-foreground/25'}>
+                              ★
+                            </span>
+                          </button>
+                        ))}
                       </div>
                     </div>
 
