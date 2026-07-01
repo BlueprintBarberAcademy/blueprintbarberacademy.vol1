@@ -235,6 +235,9 @@ function CheckoutContent() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [country, setCountry] = useState('Poland');
+  const [address, setAddress] = useState('');
+  const [postalCode, setPostalCode] = useState('');
+  const [city, setCity] = useState('');
   const [taxId, setTaxId] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -257,6 +260,9 @@ function CheckoutContent() {
           firstName,
           lastName,
           country,
+          address,
+          postalCode,
+          city,
           taxId,
           companyName,
         }),
@@ -411,6 +417,8 @@ function CheckoutContent() {
                   <input
                     type="text"
                     placeholder="Address"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
                     className="w-full px-4 py-3.5 text-sm font-bold text-foreground bg-transparent focus:outline-none placeholder:text-foreground/30"
                   />
                 </div>
@@ -420,6 +428,8 @@ function CheckoutContent() {
                     <input
                       type="text"
                       placeholder="Postal code"
+                      value={postalCode}
+                      onChange={(e) => setPostalCode(e.target.value)}
                       className="w-full px-4 py-3.5 text-sm font-bold text-foreground bg-transparent focus:outline-none placeholder:text-foreground/30"
                     />
                   </div>
@@ -427,6 +437,8 @@ function CheckoutContent() {
                     <input
                       type="text"
                       placeholder="City"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
                       className="w-full px-4 py-3.5 text-sm font-bold text-foreground bg-transparent focus:outline-none placeholder:text-foreground/30"
                     />
                   </div>

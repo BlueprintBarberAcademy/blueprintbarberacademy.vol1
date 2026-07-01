@@ -8,7 +8,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { planId, email, firstName, lastName, country, referral, taxId, companyName } = body;
+    const { planId, email, firstName, lastName, country, address, postalCode, city, referral, taxId, companyName } = body;
 
     const planDetails: Record<string, { name: string; price: number }> = {
       advance: { name: 'Advance', price: 25000 }, // $250.00
@@ -35,6 +35,9 @@ export async function POST(request: Request) {
         firstName,
         lastName,
         country,
+        address: address || '',
+        postalCode: postalCode || '',
+        city: city || '',
         referral,
         planId,
         taxId: taxId || '',

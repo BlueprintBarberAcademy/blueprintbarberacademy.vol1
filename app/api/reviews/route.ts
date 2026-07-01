@@ -10,8 +10,6 @@ export async function GET() {
       .order('created_at', { ascending: false });
 
     if (error) {
-      // If table doesn't exist yet, we can gracefully return an empty list or error
-      // This helps prevent landing page crashes if the user hasn't run the SQL yet.
       if (error.code === '42P01') {
         console.warn('⚠️ Supabase table "reviews" does not exist yet. Please run the SQL migration.');
         return NextResponse.json({ reviews: [] });
@@ -20,7 +18,34 @@ export async function GET() {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json({ reviews });
+    // Parse JSON reviews or leave them as plain text if they are in the old format
+    const parsedReviews = (reviews || []).map((r: any) => {
+      try {
+        if (r.review && (r.review.trim().startsWith('{') || r.review.trim().startsWith('['))) {
+          const parsed = JSON.parse(r.review);
+          return {
+            id: r.id,
+            name: r.name,
+            theme: parsed.theme || '',
+            rating: parsed.rating || 5,
+            review: parsed.comment || '',
+            created_at: r.created_at
+          };
+        }
+      } catch (e) {
+        // Fallback if parsing fails
+      }
+      return {
+        id: r.id,
+        name: r.name,
+        theme: '',
+        rating: 5,
+        review: r.review,
+        created_at: r.created_at
+      };
+    });
+
+    return NextResponse.json({ reviews: parsedReviews });
   } catch (err: any) {
     console.error('❌ Reviews GET API error:', err);
     return NextResponse.json({ error: err.message }, { status: 500 });
@@ -30,7 +55,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, review } = body;
+    const { name, email, review, theme, rating } = body;
 
     if (!name || !email || !review) {
       return NextResponse.json({ error: 'Будь ласка, заповніть усі поля.' }, { status: 400 });
@@ -38,38 +63,23 @@ export async function POST(req: Request) {
 
     const cleanEmail = email.trim().toLowerCase();
 
-    // 1. Verify email in 'users' table
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('users')
-      .select('email, has_access')
-      .eq('email', cleanEmail)
-      .eq('has_access', true)
-      .maybeSingle();
+    // Construct the structured JSON string to store in the 'review' text column
+    const reviewData = {
+      theme: theme ? theme.trim() : '',
+      rating: typeof rating === 'number' ? rating : 5,
+      comment: review.trim()
+    };
+    const reviewString = JSON.stringify(reviewData);
 
-    if (userError) {
-      console.error('❌ Supabase error verifying user purchase:', userError.message);
-      return NextResponse.json({ error: 'Помилка бази даних під час перевірки оплати.' }, { status: 500 });
-    }
-
-    if (!user) {
-      return NextResponse.json(
-        { 
-          error: 'NOT_A_BUYER', 
-          message: 'Цей email не знайдено серед покупців курсу. Тільки покупці курсу можуть залишати відгуки.' 
-        }, 
-        { status: 403 }
-      );
-    }
-
-    // 2. Insert review to 'reviews' table
+    // Insert review directly without checking purchase status
     const { error: insertError } = await supabaseAdmin
       .from('reviews')
       .insert([
         {
           name: name.trim(),
           email: cleanEmail,
-          review: review.trim(),
-          is_approved: true, // Auto-approve since email is verified
+          review: reviewString,
+          is_approved: true, // Auto-approve
         }
       ]);
 

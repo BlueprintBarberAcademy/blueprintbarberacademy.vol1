@@ -28,7 +28,7 @@ const masterclasses = [
 export default function FinalCTA() {
   const [reviews, setReviews] = useState<any[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(true);
-  const [formData, setFormData] = useState({ name: '', email: '', review: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', review: '', theme: '', rating: 5 });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
 
@@ -54,8 +54,8 @@ export default function FinalCTA() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.review.trim()) {
-      setStatus({ type: 'error', message: 'Please fill in all fields.' });
+    if (!formData.name.trim() || !formData.email.trim() || !formData.review.trim() || !formData.theme.trim()) {
+      setStatus({ type: 'error', message: 'Please fill in all fields (Name, Email, Theme, Review).' });
       return;
     }
 
@@ -72,20 +72,20 @@ export default function FinalCTA() {
       const data = await res.json();
 
       if (!res.ok) {
-        const msg = data.error === 'NOT_A_BUYER'
-          ? 'This email was not found among course buyers. Only verified students can leave a review.'
-          : data.message || data.error || 'Something went wrong. Please try again.';
+        const msg = data.message || data.error || 'Something went wrong. Please try again.';
         setStatus({ type: 'error', message: msg });
       } else {
         setStatus({ type: 'success', message: 'Thank you! Your review has been submitted.' });
         const newReview = {
           id: Date.now().toString(),
           name: formData.name.trim(),
+          theme: formData.theme.trim(),
+          rating: formData.rating,
           review: formData.review.trim(),
           created_at: new Date().toISOString(),
         };
         setReviews(prev => [newReview, ...prev]);
-        setFormData({ name: '', email: '', review: '' });
+        setFormData({ name: '', email: '', review: '', theme: '', rating: 5 });
       }
     } catch (err) {
       console.error('Submit error:', err);
@@ -155,7 +155,7 @@ export default function FinalCTA() {
               <div className="flex flex-col bg-background/50 border-2 border-foreground/10 p-4">
                 <h4 className="text-sm font-serif font-black text-foreground uppercase tracking-wider mb-3 flex items-center gap-2 border-b-2 border-foreground/10 pb-2">
                   <MessageSquare className="w-5 h-5 text-accent" />
-                  Student Reviews
+                  Reviews
                 </h4>
 
                 <div className="reviews-scroll overflow-y-auto max-h-[180px] pr-2 space-y-3">
@@ -176,13 +176,23 @@ export default function FinalCTA() {
                             <div className="w-7 h-7 bg-accent text-background font-serif font-black flex items-center justify-center text-xs">
                               {r.name ? r.name.charAt(0).toUpperCase() : 'U'}
                             </div>
-                            <span className="font-serif font-black text-foreground text-sm tracking-wide">
-                              {r.name}
-                            </span>
+                            <div className="flex flex-col">
+                              <span className="font-serif font-black text-foreground text-sm tracking-wide">
+                                {r.name}
+                              </span>
+                              {r.theme && (
+                                <span className="text-[9px] uppercase font-bold text-accent tracking-wider">
+                                  {r.theme}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1 text-[9px] uppercase font-black tracking-wider text-[#059669] bg-[#059669]/10 px-2 py-0.5 border border-[#059669]/20 shrink-0">
-                            <ShieldCheck className="w-3 h-3 text-[#059669]" />
-                            Verified Student
+                          <div className="flex items-center gap-0.5 text-accent text-sm select-none">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <span key={i} className={i < (r.rating || 5) ? 'text-accent' : 'text-foreground/20'}>
+                                ★
+                              </span>
+                            ))}
                           </div>
                         </div>
                         <p className="text-sm text-foreground/80 font-medium leading-relaxed italic">
@@ -202,35 +212,81 @@ export default function FinalCTA() {
 
                 <form onSubmit={handleSubmit} className="space-y-3 flex flex-col justify-between flex-grow">
                   <div className="space-y-2">
-                    <div>
-                      <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
-                        Your Name
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="John D."
-                        value={formData.name}
-                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                        className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
-                      />
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                          Your Name
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="John D."
+                          value={formData.name}
+                          onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                          className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                          Your Email
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          placeholder="your@email.com"
+                          value={formData.email}
+                          onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                          className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
+                        />
+                      </div>
                     </div>
 
-                    <div>
-                      <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
-                        Your Email
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="your@email.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                        className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
-                      />
-                      <span className="text-[9px] text-foreground/45 font-semibold block mt-1">
-                        *Use the email you paid with — we verify every review.
-                      </span>
+                    <div className="grid grid-cols-2 gap-2 items-end">
+                      <div>
+                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                          Theme
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          list="themes-list"
+                          placeholder="e.g. Ambassador Program"
+                          value={formData.theme}
+                          onChange={(e) => setFormData(prev => ({ ...prev, theme: e.target.value }))}
+                          className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
+                        />
+                        <datalist id="themes-list">
+                          <option value="Ambassador Program" />
+                          <option value="Advanced Course" />
+                          <option value="Blog for Men" />
+                          <option value='"1 on 1" Private Class' />
+                          <option value="Advanced Training" />
+                          <option value='"Personal" Group Class' />
+                          <option value='"Look & Learn" Show' />
+                          <option value="Physical Service" />
+                        </datalist>
+                      </div>
+
+                      <div className="flex flex-col justify-end h-full">
+                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                          Rating
+                        </label>
+                        <div className="flex items-center gap-1 py-1">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
+                              className="text-xl transition-all duration-150 hover:scale-110 focus:outline-none leading-none"
+                            >
+                              <span className={star <= formData.rating ? 'text-accent' : 'text-foreground/25'}>
+                                ★
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
                     <div>
@@ -240,7 +296,7 @@ export default function FinalCTA() {
                       <textarea
                         required
                         rows={2}
-                        placeholder="Share your experience with the course..."
+                        placeholder="Share your experience..."
                         value={formData.review}
                         onChange={(e) => setFormData(prev => ({ ...prev, review: e.target.value }))}
                         className="w-full bg-background border border-foreground/20 text-foreground px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 resize-none rounded-none"
@@ -268,7 +324,7 @@ export default function FinalCTA() {
                       {isSubmitting ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          Verifying purchase...
+                          Submitting review...
                         </>
                       ) : (
                         'Submit Review'
