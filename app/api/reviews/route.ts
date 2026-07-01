@@ -29,6 +29,8 @@ export async function GET() {
             theme: parsed.theme || '',
             rating: parsed.rating || 5,
             review: parsed.comment || '',
+            month: parsed.month || '',
+            year: parsed.year || '',
             created_at: r.created_at
           };
         }
@@ -41,6 +43,8 @@ export async function GET() {
         theme: '',
         rating: 5,
         review: r.review,
+        month: '',
+        year: '',
         created_at: r.created_at
       };
     });
@@ -55,7 +59,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, review, theme, rating } = body;
+    const { name, email, review, theme, rating, month, year } = body;
 
     if (!name || !review) {
       return NextResponse.json({ error: 'Будь ласка, заповніть усі поля.' }, { status: 400 });
@@ -67,7 +71,9 @@ export async function POST(req: Request) {
     const reviewData = {
       theme: theme ? theme.trim() : '',
       rating: typeof rating === 'number' ? rating : 5,
-      comment: review.trim()
+      comment: review.trim(),
+      month: month ? month.trim() : '',
+      year: year ? year.trim() : ''
     };
     const reviewString = JSON.stringify(reviewData);
 

@@ -28,7 +28,7 @@ const masterclasses = [
 export default function FinalCTA() {
   const [reviews, setReviews] = useState<any[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(true);
-  const [formData, setFormData] = useState({ name: '', review: '', theme: '', rating: 5 });
+  const [formData, setFormData] = useState({ name: '', review: '', theme: '', rating: 5, month: '', year: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
 
@@ -82,10 +82,12 @@ export default function FinalCTA() {
           theme: formData.theme.trim(),
           rating: formData.rating,
           review: formData.review.trim(),
+          month: formData.month,
+          year: formData.year,
           created_at: new Date().toISOString(),
         };
         setReviews(prev => [newReview, ...prev]);
-        setFormData({ name: '', review: '', theme: '', rating: 5 });
+        setFormData({ name: '', review: '', theme: '', rating: 5, month: '', year: '' });
       }
     } catch (err) {
       console.error('Submit error:', err);
@@ -177,8 +179,13 @@ export default function FinalCTA() {
                               {r.name ? r.name.charAt(0).toUpperCase() : 'U'}
                             </div>
                             <div className="flex flex-col">
-                              <span className="font-serif font-black text-foreground text-sm tracking-wide">
+                              <span className="font-serif font-black text-foreground text-sm tracking-wide flex items-center gap-1.5">
                                 {r.name}
+                                {(r.month || r.year) && (
+                                  <span className="text-[10px] font-sans font-medium text-foreground/40 normal-case">
+                                    • {r.month} {r.year}
+                                  </span>
+                                )}
                               </span>
                               {r.theme && (
                                 <span className="text-[9px] uppercase font-bold text-accent tracking-wider">
@@ -253,23 +260,68 @@ export default function FinalCTA() {
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
-                        Rating
-                      </label>
-                      <div className="flex items-center gap-1 py-1">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <button
-                            key={star}
-                            type="button"
-                            onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
-                            className="text-xl transition-all duration-150 hover:scale-110 focus:outline-none leading-none"
+                    <div className="grid grid-cols-2 gap-2 items-end">
+                      <div className="flex flex-col justify-end h-full">
+                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                          Rating
+                        </label>
+                        <div className="flex items-center gap-1 py-1">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
+                              className="text-xl transition-all duration-150 hover:scale-110 focus:outline-none leading-none"
+                            >
+                              <span className={star <= formData.rating ? 'text-accent' : 'text-foreground/25'}>
+                                ★
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
+                          Date (Optional)
+                        </label>
+                        <div className="grid grid-cols-2 gap-1">
+                          <select
+                            value={formData.month}
+                            onChange={(e) => setFormData(prev => ({ ...prev, month: e.target.value }))}
+                            className="w-full bg-background border border-foreground/20 text-foreground px-1.5 py-1 text-[11px] font-medium focus:outline-none focus:border-accent rounded-none appearance-none cursor-pointer"
                           >
-                            <span className={star <= formData.rating ? 'text-accent' : 'text-foreground/25'}>
-                              ★
-                            </span>
-                          </button>
-                        ))}
+                            <option value="">Month</option>
+                            <option value="Jan">Jan</option>
+                            <option value="Feb">Feb</option>
+                            <option value="Mar">Mar</option>
+                            <option value="Apr">Apr</option>
+                            <option value="May">May</option>
+                            <option value="Jun">Jun</option>
+                            <option value="Jul">Jul</option>
+                            <option value="Aug">Aug</option>
+                            <option value="Sep">Sep</option>
+                            <option value="Oct">Oct</option>
+                            <option value="Nov">Nov</option>
+                            <option value="Dec">Dec</option>
+                          </select>
+                          <select
+                            value={formData.year}
+                            onChange={(e) => setFormData(prev => ({ ...prev, year: e.target.value }))}
+                            className="w-full bg-background border border-foreground/20 text-foreground px-1.5 py-1 text-[11px] font-medium focus:outline-none focus:border-accent rounded-none appearance-none cursor-pointer"
+                          >
+                            <option value="">Year</option>
+                            <option value="2018">2018</option>
+                            <option value="2019">2019</option>
+                            <option value="2020">2020</option>
+                            <option value="2021">2021</option>
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                          </select>
+                        </div>
                       </div>
                     </div>
 
