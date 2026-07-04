@@ -72,27 +72,67 @@ export async function POST(req: Request) {
             const mailOptions = {
               from: `"Blueprint Academy" <${process.env.EMAIL_USER}>`,
               to: email,
-              subject: 'Ласкаво просимо до Blueprint Academy! 💈 Ваші матеріали',
+              subject: 'Welcome to Blueprint Barber Academy! 💈 Your Materials',
               html: `
-                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-                  <h1 style="color: #111;">Вітаємо, ${metadata.firstName}! 🎉</h1>
-                  <p>Дякуємо за покупку <strong>${metadata.planId === 'advance' ? 'Advance' : 'Ambassador'} Plan</strong> в Blueprint Barber Academy.</p>
-                  <p>Оскільки це передпродаж, ви отримуєте ексклюзивний ранній доступ до наших матеріалів. Ми дуже цінуємо вашу довіру!</p>
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a; line-height: 1.6; padding: 20px; background-color: #ffffff;">
+                  <h1 style="color: #111111; font-size: 24px; font-weight: bold; border-bottom: 2px solid #111111; padding-bottom: 12px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: -0.5px;">
+                    Welcome to “Blueprint” Barber Academy, ${metadata.firstName}!
+                  </h1>
                   
-                  <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 25px 0;">
-                    <h2 style="margin-top: 0;">Ваші посилання для доступу:</h2>
-                    <ul style="line-height: 1.6;">
-                      <li>🎥 <strong>Відеоуроки:</strong> <a href="https://youtube.com/playlist?list=PLOVt1TUNHIUaW2ZKYReED7nOZMjsRCi_4&si=2HqRLio25rVklN_7" style="color: #0066cc;">Відкрити закритий YouTube плейлист</a></li>
-                      <li>📖 <strong>Текстовий мануал:</strong> <a href="https://docs.google.com/document/d/171qTZBwm2XBPP71lWOJjiq3Wvvd4hWVdOrznI2GR0Qw/edit?tab=t.0" style="color: #0066cc;">Відкрити Головний Google Документ</a></li>
+                  <p style="font-size: 16px; font-weight: bold; margin-bottom: 20px;">
+                    What you have accessed is not a course —<br/>
+                    it is a controlled environment of precision, discipline, and identity building.
+                  </p>
+                  
+                  <div style="background-color: #f8f9fa; padding: 24px; border-radius: 8px; margin: 28px 0; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                    <h3 style="margin-top: 0; color: #111111; font-size: 18px; font-weight: bold; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px;">
+                      💈 Links to education materials:
+                    </h3>
+                    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0; margin: 0; font-size: 15px;">
+                      <li style="margin-bottom: 12px;">
+                        📖 <strong>Text Manual:</strong>&nbsp;
+                        <a href="https://docs.google.com/document/d/171qTZBwm2XBPP71lWOJjiq3Wvvd4hWVdOrznI2GR0Qw/edit?usp=drivesdk" style="color: #0066cc; text-decoration: underline; font-weight: bold;">
+                          Open Google Document
+                        </a>
+                      </li>
+                      <li>
+                        🎥 <strong>Video course:</strong>&nbsp;
+                        <a href="https://youtube.com/playlist?list=PLOVt1TUNHIUaW2ZKYReED7nOZMjsRCi_4&si=xpBtMVnRbq7XJtqS" style="color: #0066cc; text-decoration: underline; font-weight: bold;">
+                          Open YouTube Playlist
+                        </a>
+                      </li>
                     </ul>
                   </div>
 
-                  <p style="color: #666; font-size: 14px;"><em>*Будь ласка, не передавайте ці посилання іншим особам, оскільки вони призначені виключно для вас.</em></p>
-                  
-                  <p>Якщо у вас виникнуть запитання, просто дайте відповідь на цей лист.</p>
-                  
-                  <br/>
-                  <p>З повагою,<br/><strong>Команда Blueprint Academy</strong></p>
+                  <p style="font-size: 15px; margin-bottom: 16px;">
+                    This academy does not operate on volume.<br/>
+                    We build a limited number of professionals whose work speaks before they do.
+                  </p>
+
+                  <p style="font-size: 15px; margin-bottom: 20px; font-weight: 500;">
+                    📩 You will be guided, challenged, and refined —<br/>
+                    until your work reflects the level you’ve chosen to enter.
+                  </p>
+
+                  <p style="font-size: 15px; font-weight: bold; color: #d92b3a; margin-bottom: 28px;">
+                    Master barber from Blueprint Academy will contact you soon!
+                  </p>
+
+                  <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 28px 0;" />
+
+                  <p style="color: #666666; font-size: 12px; line-height: 1.5; margin-bottom: 24px; font-style: italic;">
+                    <strong>Privacy policy:</strong> transferring links to third parties, soon as they are not members of academy, without the consent of the academy is strictly prohibited, all activity is checked, this threatens with a life ban. Using materials in the training process is encouraged, if of course you mentioned our academy.
+                  </p>
+
+                  <p style="font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+                    Regards,<br/>
+                    <strong>Mykyta V. aka Dr.Frankenstein</strong><br/>
+                    <span style="font-size: 12px; color: #888888;">“Blueprint” Barber Manual &copy; 2026</span>
+                  </p>
+
+                  <div style="margin-top: 30px; text-align: left;">
+                    <img src="${process.env.NEXT_PUBLIC_BASE_URL}/logo.png" alt="Blueprint Logo" style="width: 80px; height: auto; display: block; border: 0;" />
+                  </div>
                 </div>
               `
             };
