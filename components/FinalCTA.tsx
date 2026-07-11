@@ -255,7 +255,7 @@ export default function FinalCTA() {
                           <option value="Advanced Training" />
                           <option value='"Personal" Group Class' />
                           <option value='"Look & Learn" Show' />
-                          <option value="Physical Service" />
+                          <option value="Barber service(client)" />
                         </datalist>
                       </div>
                     </div>
