@@ -311,10 +311,17 @@ export default function AmbassadorGlobe() {
 
   // Track window size
   useEffect(() => {
-    const update = () => setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    const update = () => setWindowSize({
+      width: window.visualViewport?.width ?? window.innerWidth,
+      height: window.visualViewport?.height ?? window.innerHeight,
+    });
     update();
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    window.visualViewport?.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.visualViewport?.removeEventListener('resize', update);
+    };
   }, []);
 
   // Load GeoJSON
@@ -420,7 +427,7 @@ export default function AmbassadorGlobe() {
   const globeHeight = windowSize.height;
 
   return (
-    <div id="globe-container" className="relative w-full h-screen overflow-hidden bg-[#0a0b1a]" style={{ touchAction: 'none', overscrollBehavior: 'none' }}>
+    <div id="globe-container" className="relative w-full h-screen h-[100dvh] overflow-hidden bg-[#0a0b1a]" style={{ touchAction: 'none', overscrollBehavior: 'none' }}>
       {/* Atmosphere gradient background */}
       <div className="absolute inset-0 bg-gradient-radial from-[#17193b]/30 via-transparent to-transparent pointer-events-none z-0"></div>
 
@@ -524,19 +531,19 @@ export default function AmbassadorGlobe() {
       </div>
 
       {/* Bottom legend */}
-      <div className="absolute bottom-6 left-6 z-20 pointer-events-none bg-[#0a0b1a]/50 p-4 border-2 border-white/10 backdrop-blur-sm">
-        <div className="flex flex-col gap-4 text-sm font-black uppercase tracking-[0.15em] text-white/80">
-          <div className="flex items-center gap-4">
-            <div className="w-5 h-5 bg-white/15 border-2 border-white/30"></div>
-            <span>Open — Apply Now</span>
+      <div aria-label="Country status legend" className="absolute bottom-3 left-3 right-3 md:bottom-6 md:left-6 md:right-auto z-20 pointer-events-none bg-[#0a0b1a]/85 p-2 md:p-4 border-2 border-white/10 backdrop-blur-sm">
+        <div className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-4 text-[10px] md:text-sm font-black uppercase tracking-[0.08em] md:tracking-[0.15em] text-white/80">
+          <div className="min-w-0 flex flex-col items-center gap-1 md:flex-row md:gap-4">
+            <div className="w-4 h-4 md:w-5 md:h-5 shrink-0 bg-white/15 border-2 border-white/30"></div>
+            <span className="text-center leading-tight md:text-left">Open — Apply Now</span>
           </div>
-          <div className="flex items-center gap-4">
-            <div className="w-5 h-5 bg-[#17193b] border-2 border-[#17193b] shadow-[0_0_10px_rgba(23,25,59,0.8)]"></div>
-            <span className="text-white">Taken — Ambassador Active</span>
+          <div className="min-w-0 flex flex-col items-center gap-1 md:flex-row md:gap-4">
+            <div className="w-4 h-4 md:w-5 md:h-5 shrink-0 bg-[#17193b] border-2 border-[#17193b] shadow-[0_0_10px_rgba(23,25,59,0.8)]"></div>
+            <span className="text-center leading-tight text-white md:text-left">Taken — Ambassador Active</span>
           </div>
-          <div className="flex items-center gap-4">
-            <div className="w-5 h-5 bg-[#50141a] border-2 border-[#bf1f2f]/80"></div>
-            <span className="text-[#bf1f2f]">Blocked — Restricted</span>
+          <div className="min-w-0 flex flex-col items-center gap-1 md:flex-row md:gap-4">
+            <div className="w-4 h-4 md:w-5 md:h-5 shrink-0 bg-[#50141a] border-2 border-[#bf1f2f]/80"></div>
+            <span className="text-center leading-tight text-[#bf1f2f] md:text-left">Blocked — Restricted</span>
           </div>
         </div>
       </div>
