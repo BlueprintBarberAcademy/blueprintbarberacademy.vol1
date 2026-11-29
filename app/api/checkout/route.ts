@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { getPaidPlan } from '@/lib/plans';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2024-04-10' as any,
@@ -10,23 +11,21 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { planId, email, firstName, lastName, country, address, postalCode, city, referral, taxId, companyName } = body;
 
-    const planDetails: Record<string, { name: string; price: number }> = {
-      advance: { name: 'Advance', price: 25000 }, // $250.00
-      ambassador: { name: 'Ambassador', price: 25000 }, // $250.00
-    };
-
-    const plan = planDetails[planId] || planDetails.advance;
+    const plan = typeof planId === 'string' ? getPaidPlan(planId) : undefined;
+    if (!plan) {
+      return NextResponse.json({ error: 'Invalid access plan.' }, { status: 400 });
+    }
 
     const session = await stripe.checkout.sessions.create({
       customer_email: email,
       line_items: [
         {
           price_data: {
-            currency: 'usd',
+            currency: 'eur',
             product_data: {
-              name: `Blueprint Academy — ${plan.name} Plan`,
+              name: `Blueprint Academy — ${plan.name}`,
             },
-            unit_amount: plan.price,
+            unit_amount: plan.priceEur * 100,
           },
           quantity: 1,
         },

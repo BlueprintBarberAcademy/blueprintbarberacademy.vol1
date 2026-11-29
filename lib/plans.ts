@@ -1,0 +1,131 @@
+export const paidPlans = [
+  {
+    id: 'member',
+    name: 'Member Access',
+    episodes: '11 Episodes',
+    priceEur: 500,
+    badge: null,
+    features: [
+      'Full Text Manual +500 pages',
+      'Full Video Manual +30 hours of practice',
+      'Online "Hands on" session for 2: Haircut, Shave/Beard',
+      'Home work + Test every Episode',
+      'Final test + Physical Certification',
+      'Personal help from Master Barber/Ambassador',
+      'Community of World Best Barbers',
+      'Special tools/cosmetics catalogue',
+      '25% discount for future purchases and classes',
+      'Bonuses for referring other students',
+      'Confidentiality and privacy policy',
+    ],
+  },
+  {
+    id: 'ambassador',
+    name: 'Ambassador Access',
+    episodes: '12 Episodes',
+    priceEur: 300,
+    badge: 'By Approval Only',
+    features: [
+      'Full Text Manual +500 pages',
+      'Full Video Manual +30 hours of practice',
+      'Online "Hands on" session for 2: Haircut, Shave/Beard',
+      'Test every Episode',
+      'Final test + Physical Certification',
+      'Personal coaching from Master Barber',
+      'World Best Barbers Member',
+      'Developing tools/cosmetics',
+      '20% discount for future purchase and classes',
+      'Salary for referring other students/providing classes',
+      'Personal Advertisement',
+      'Confidentiality and privacy policy',
+    ],
+  },
+  {
+    id: 'video',
+    name: 'Video Access',
+    episodes: '11 Episodes',
+    priceEur: 300,
+    badge: null,
+    features: [
+      'Full Video Manual +30 hours of practice',
+      'Online "Hands on" session for 1: Haircut, Shave/Beard',
+      'Home work + Test every Episode',
+      'Final test + Physical Certification',
+      'Personal help from Master Barber/Ambassador',
+      'Community of World Best Barbers',
+      'Special tools/cosmetics catalogue',
+      '15% discount for future purchase and classes',
+      'Confidentiality and privacy policy',
+    ],
+  },
+  {
+    id: 'manual',
+    name: 'Manual Access',
+    episodes: '11 Episodes',
+    priceEur: 200,
+    badge: null,
+    features: [
+      'Full Text Manual +500 pages',
+      'Online "Hands on" session for 1: Haircut, Shave/Beard',
+      'Home work + Test every Episode',
+      'Final test + Physical Certification',
+      'Personal help from Master Barber/Ambassador',
+      'Community of World Best Barbers',
+      'Special tools/cosmetics catalogue',
+      '15% discount for future purchase and classes',
+      'Confidentiality and privacy policy',
+    ],
+  },
+  {
+    id: 'haircut',
+    name: 'Haircut Access',
+    episodes: 'Episodes 5, 6, 7, 11',
+    priceEur: 200,
+    badge: null,
+    features: [
+      'Text Manual Episodes 5, 6, 7, 11',
+      'Video Manual Episodes 5, 6, 7, 11',
+      'Online "Hands on" session for 1: Haircut',
+      'Home work + Test every Episode',
+      'Final test + Physical Certification',
+      'Personal help from Master Barber/Ambassador',
+      'Community of World Best Barbers',
+      'Special tools/cosmetics catalogue',
+      '10% discount for future purchase and classes',
+      'Confidentiality and privacy policy',
+    ],
+  },
+  {
+    id: 'shave-beard',
+    name: 'Shave/Beard Access',
+    episodes: 'Episodes 3, 4, 7',
+    priceEur: 100,
+    badge: null,
+    features: [
+      'Text Manual Episodes 3, 4, 7',
+      'Video Manual Episodes 3, 4, 7',
+      'Online "Hands on" session for 1: Shave/Beard',
+      'Home work + Test every Episode',
+      'Final test + Physical Certification',
+      'Personal help from Master Barber/Ambassador',
+      'Community of World Best Barbers',
+      'Special tools/cosmetics catalogue',
+      '10% discount for future purchase and classes',
+      'Confidentiality and privacy policy',
+    ],
+  },
+] as const;
+
+export type PaidPlanId = (typeof paidPlans)[number]['id'];
+
+export function getPaidPlan(id: string) {
+  return paidPlans.find((plan) => plan.id === id);
+}
+
+export function formatEurPrice(price: number) {
+  return new Intl.NumberFormat('en-IE', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  }).format(price);
+}

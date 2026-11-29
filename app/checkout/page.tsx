@@ -5,21 +5,7 @@ import { Lock, CreditCard, Shield, ArrowLeft, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
-
-const planDetails: Record<string, { name: string; price: string; originalPrice: string; desc: string }> = {
-  advance: {
-    name: 'Advance',
-    price: '$250',
-    originalPrice: '$1,000',
-    desc: 'Full course access, outer community membership and Blueprint news & updates.',
-  },
-  ambassador: {
-    name: 'Ambassador',
-    price: '$250',
-    originalPrice: '$1,000',
-    desc: 'Full course access + Ambassador Program with all privileges and inner community.',
-  },
-};
+import { formatEurPrice, getPaidPlan } from '@/lib/plans';
 
 const COUNTRIES = [
   "Afghanistan",
@@ -227,8 +213,8 @@ const COUNTRIES = [
 
 function CheckoutContent() {
   const searchParams = useSearchParams();
-  const planId = searchParams.get('plan') || 'advance';
-  const plan = planDetails[planId] || planDetails.advance;
+  const planId = searchParams.get('plan') || 'member';
+  const plan = getPaidPlan(planId);
 
   const [email, setEmail] = useState('');
   const [referral, setReferral] = useState('');
@@ -243,6 +229,11 @@ function CheckoutContent() {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleCheckout = async () => {
+    if (!plan) {
+      alert('Please select a valid access plan.');
+      return;
+    }
+
     if (!email || !firstName || !lastName) {
       alert('Please fill out all required fields.');
       return;
@@ -279,6 +270,18 @@ function CheckoutContent() {
       setIsLoading(false);
     }
   };
+
+  if (!plan) {
+    return (
+      <main className="min-h-screen bg-secondary flex flex-col items-center justify-center px-6 text-center">
+        <h1 className="text-3xl font-black font-serif uppercase text-foreground mb-4">Plan not found</h1>
+        <p className="text-foreground/70 mb-6">Please choose an available academy access plan.</p>
+        <a href="/plans" className="bg-foreground text-background px-6 py-3 font-black uppercase tracking-widest">
+          View Plans
+        </a>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-secondary flex flex-col">
@@ -481,7 +484,7 @@ function CheckoutContent() {
               className={`w-full bg-accent text-background border-4 border-foreground py-5 font-black uppercase tracking-widest text-lg hover:bg-foreground hover:text-background transition-colors shadow-[8px_8px_0_0_#17193b] flex items-center justify-center gap-3 ${isLoading ? 'opacity-70 cursor-not-allowed' : ''}`}
             >
               <Lock className="w-5 h-5" />
-              {isLoading ? 'Processing...' : `Pay Now — ${plan.price}`}
+              {isLoading ? 'Processing...' : `Pay Now — ${formatEurPrice(plan.priceEur)}`}
             </button>
 
             <div className="flex items-center justify-center gap-4 text-foreground/30 pb-4">
@@ -511,12 +514,12 @@ function CheckoutContent() {
                         Blueprint — {plan.name}
                       </h3>
                       <p className="text-xs text-foreground/50 font-medium mt-1 leading-relaxed">
-                        {plan.desc}
+                        {plan.episodes} of permanent academy access.
                       </p>
                     </div>
                   </div>
 
-                  {/* Discount */}
+                  {/* Discount code */}
                   <div className="border-2 border-foreground/20 flex">
                     <input
                       type="text"
@@ -532,19 +535,9 @@ function CheckoutContent() {
                 {/* Totals */}
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-foreground/60 font-bold">Subtotal</span>
-                    <span className="text-sm text-foreground/60 font-bold line-through">{plan.originalPrice}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-foreground/60 font-bold">Pre-Sale Discount</span>
-                    <span className="text-sm text-accent font-black">–75%</span>
-                  </div>
-                  <div className="h-[2px] bg-foreground/10 my-2" />
-                  <div className="flex items-center justify-between">
                     <span className="text-lg font-black text-foreground uppercase tracking-wider">Total</span>
                     <div className="text-right">
-                      <span className="text-3xl font-black font-serif text-foreground">{plan.price}</span>
-                      <span className="text-xs font-bold text-foreground/40 uppercase tracking-widest ml-1">USD</span>
+                      <span className="text-3xl font-black font-serif text-foreground">{formatEurPrice(plan.priceEur)}</span>
                     </div>
                   </div>
                 </div>
