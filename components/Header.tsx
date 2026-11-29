@@ -32,7 +32,16 @@ export default function Header({ forceSolid = false }: { forceSolid?: boolean } 
     >
       <div className="container mx-auto px-4 md:px-12 flex items-center justify-between">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-1 sm:gap-1.5 text-xl sm:text-2xl font-serif font-bold text-foreground tracking-widest uppercase shrink-0">
+        <a href="/" className="flex items-center gap-1.5 sm:gap-2 text-xl sm:text-2xl font-serif font-bold text-foreground tracking-widest uppercase shrink-0">
+          <span className="relative w-[72px] h-12 sm:w-[90px] sm:h-[60px] shrink-0">
+            <Image
+              src="/ambassadors/blueprint-coat-of-arms.png"
+              alt="Blueprint coat of arms"
+              fill
+              className="object-contain"
+              sizes="90px"
+            />
+          </span>
           Blueprint
           <span className="font-[cursive] lowercase tracking-normal text-sm sm:text-base font-medium opacity-70 mt-1 mx-0.5">by</span>
           <Image src="/logo.png" alt="Blueprint Logo" width={32} height={32} className="object-contain w-8 h-8 sm:w-10 sm:h-10" />

@@ -2,6 +2,7 @@
 
 import { Instagram, Facebook, Youtube, X, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 export default function Footer() {
   const [showContactModal, setShowContactModal] = useState(false);
@@ -203,7 +204,14 @@ export default function Footer() {
 
             {/* Logo Column */}
             <div className="md:col-span-4 border-l-4 border-accent pl-6">
-              <a href="/" className="inline-block text-3xl font-serif font-black text-foreground tracking-widest uppercase mb-6">
+              <a href="/" className="inline-flex items-center gap-3 text-3xl font-serif font-black text-foreground tracking-widest uppercase mb-6">
+                <Image
+                  src="/ambassadors/blueprint-coat-of-arms.png"
+                  alt=""
+                  width={60}
+                  height={40}
+                  className="w-12 h-8 sm:w-[60px] sm:h-10 object-contain"
+                />
                 BLUEPRINT
               </a>
               <p className="text-foreground/80 text-sm font-medium leading-relaxed max-w-sm mb-6">
@@ -268,8 +276,15 @@ export default function Footer() {
 
           {/* Bottom Bar */}
           <div className="pt-8 border-t-2 border-foreground flex flex-col md:flex-row items-center justify-between gap-6">
-            <p className="text-foreground/60 font-bold uppercase text-xs tracking-widest">
-              Blueprint Academy © 2019
+            <p className="flex items-center gap-2 text-foreground/60 font-bold uppercase text-xs tracking-widest">
+              <Image
+                src="/ambassadors/blueprint-coat-of-arms.png"
+                alt=""
+                width={36}
+                height={24}
+                className="w-9 h-6 object-contain opacity-60"
+              />
+              <span>Blueprint Academy © 2019</span>
             </p>
             <div className="flex gap-8">
               <a href="/privacy" className="text-foreground/60 font-bold uppercase text-xs tracking-widest hover:text-foreground transition-colors">Privacy</a>

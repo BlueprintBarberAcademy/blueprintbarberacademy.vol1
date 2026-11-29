@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
-import { BookOpen, Award } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import EpisodeModal, { episodeContents } from '@/components/EpisodeModal';
 
 const courses = [
@@ -111,7 +111,13 @@ export default function TextManual() {
                 {/* Text Side */}
                 <div className="w-full md:w-7/12 flex flex-col items-center md:items-start text-center md:text-left gap-3">
                   <div className="w-12 h-12 rounded-full border-2 border-foreground bg-background flex justify-center items-center shadow-[2px_2px_0_0_#17193b] group-hover:bg-accent group-hover:text-background transition-all duration-300">
-                    <Award className="w-6 h-6 text-foreground group-hover:text-background transition-colors duration-300" strokeWidth={2} />
+                    <Image
+                      src="/ambassadors/blueprint-coat-of-arms.png"
+                      alt=""
+                      width={48}
+                      height={32}
+                      className="w-9 h-6 object-contain group-hover:brightness-0 group-hover:invert transition-all duration-300"
+                    />
                   </div>
                   
                   <h3 className="text-2xl md:text-3xl font-serif font-black text-foreground uppercase tracking-tight mt-1">

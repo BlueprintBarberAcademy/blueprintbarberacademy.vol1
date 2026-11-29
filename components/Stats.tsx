@@ -25,8 +25,8 @@ export default function Stats() {
                 <p className="text-[10px] font-bold text-foreground uppercase tracking-widest border-l-2 border-foreground pl-2 lg:pl-3">Practice hours</p>
               </div>
               <div>
-                <p className="text-xl md:text-2xl font-serif font-black text-foreground mb-1">300<span className="text-accent">+</span></p>
-                <p className="text-[10px] font-bold text-foreground uppercase tracking-widest border-l-2 border-foreground pl-2 lg:pl-3">Lecture pages</p>
+                <p className="text-xl md:text-2xl font-serif font-black text-foreground mb-1">500<span className="text-accent">+</span></p>
+                <p className="text-[10px] font-bold text-foreground uppercase tracking-widest border-l-2 border-foreground pl-2 lg:pl-3">Book pages</p>
               </div>
             </div>
           </div>

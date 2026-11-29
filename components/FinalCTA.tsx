@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ShieldCheck, Loader2, MessageSquare, Check } from 'lucide-react';
+import { getReviewTheme, reviewTopics } from '@/lib/review-topics';
 
 const haircuts = [
   '/master/haircuts/curlyflattop.png',
@@ -100,13 +101,12 @@ export default function FinalCTA() {
   return (
     <section className="bg-background relative overflow-hidden flex flex-col justify-center items-center text-center pt-24 pb-0">
 
-      {/* Scrollbar & Input Datalist Arrow Styling */}
+      {/* Review feed scrollbar styling */}
       <style>{`
         .reviews-scroll::-webkit-scrollbar { width: 6px; }
         .reviews-scroll::-webkit-scrollbar-track { background: rgba(23, 25, 59, 0.05); }
         .reviews-scroll::-webkit-scrollbar-thumb { background: rgba(23, 25, 59, 0.15); }
         .reviews-scroll::-webkit-scrollbar-thumb:hover { background: #d92b3a; }
-        input::-webkit-calendar-picker-indicator { display: none !important; }
       `}</style>
 
       <div className="container mx-auto px-6 relative z-10 flex flex-col items-center mb-16">
@@ -190,7 +190,7 @@ export default function FinalCTA() {
                               </span>
                               {r.theme && (
                                 <span className="text-[9px] uppercase font-bold text-accent tracking-wider">
-                                  {r.theme}
+                                  {getReviewTheme(r.name || '', r.theme)}
                                 </span>
                               )}
                             </div>
@@ -239,30 +239,17 @@ export default function FinalCTA() {
                         <label className="block text-[9px] uppercase font-black text-foreground/50 tracking-widest mb-1">
                           Theme
                         </label>
-                        <div className="relative">
-                          <input
-                            type="text"
-                            required
-                            list="themes-list"
-                            placeholder="e.g. Ambassador Program"
-                            value={formData.theme}
-                            onChange={(e) => setFormData(prev => ({ ...prev, theme: e.target.value }))}
-                            className="w-full bg-background border border-foreground/20 text-foreground pl-2 pr-7 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 placeholder-foreground/30 rounded-none"
-                          />
-                          <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-foreground/60 text-[9px] select-none">
-                            ▼
-                          </div>
-                        </div>
-                        <datalist id="themes-list">
-                          <option value="Ambassador Program" />
-                          <option value="Advanced Course" />
-                          <option value="Blog for Men" />
-                          <option value='"1 on 1" Private Class' />
-                          <option value="Advanced Training" />
-                          <option value='"Personal" Group Class' />
-                          <option value='"Look & Learn" Show' />
-                          <option value="Barber service(client)" />
-                        </datalist>
+                        <select
+                          required
+                          value={formData.theme}
+                          onChange={(e) => setFormData(prev => ({ ...prev, theme: e.target.value }))}
+                          className="w-full bg-background border border-foreground/20 text-foreground px-2 py-1.5 text-xs font-medium focus:outline-none focus:border-accent transition-colors duration-200 rounded-none"
+                        >
+                          <option value="" disabled>Select a topic</option>
+                          {reviewTopics.map((topic) => (
+                            <option key={topic} value={topic}>{topic}</option>
+                          ))}
+                        </select>
                       </div>
                     </div>
 

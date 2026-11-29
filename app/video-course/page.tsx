@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
-import { Play, Award } from 'lucide-react';
+import { Play } from 'lucide-react';
 import EpisodeModal, { episodeContents } from '@/components/EpisodeModal';
 
 const courses = [
@@ -124,7 +124,13 @@ export default function VideoCourse() {
                 {/* Text Side */}
                 <div className="w-full md:w-7/12 flex flex-col items-center md:items-start text-center md:text-left gap-3">
                   <div className="w-12 h-12 rounded-full border-2 border-background bg-foreground flex justify-center items-center shadow-[2px_2px_0_0_rgba(255,255,255,0.2)] group-hover:bg-accent transition-all duration-300">
-                    <Award className="w-6 h-6 text-background transition-colors duration-300" strokeWidth={2} />
+                    <Image
+                      src="/ambassadors/blueprint-coat-of-arms.png"
+                      alt=""
+                      width={48}
+                      height={32}
+                      className="w-9 h-6 object-contain brightness-0 invert"
+                    />
                   </div>
                   
                   <h3 className="text-2xl md:text-3xl font-serif font-black text-background uppercase tracking-tight mt-1">

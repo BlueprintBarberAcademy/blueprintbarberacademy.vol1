@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Play, Award } from 'lucide-react';
+import { Play } from 'lucide-react';
 import EpisodeModal, { episodeContents } from './EpisodeModal';
 
 const courses = [
@@ -75,7 +75,13 @@ export default function CourseShowcase() {
         {/* Certification and testing label */}
         <div className="mt-12 flex flex-col items-center text-center">
           <div className="w-16 h-16 rounded-full border-2 border-foreground bg-background flex justify-center items-center shadow-[3px_3px_0_0_#17193b]">
-            <Award className="w-8 h-8 text-foreground" strokeWidth={2} />
+            <Image
+              src="/ambassadors/blueprint-coat-of-arms.png"
+              alt=""
+              width={60}
+              height={40}
+              className="w-12 h-8 object-contain"
+            />
           </div>
           
           <h3 className="text-2xl md:text-3xl font-serif font-black text-foreground uppercase tracking-tight mt-4">

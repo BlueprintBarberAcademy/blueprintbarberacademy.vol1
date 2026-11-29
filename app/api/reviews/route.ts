@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { getReviewTheme, reviewTopics } from '@/lib/review-topics';
 
 export async function GET() {
   try {
@@ -26,7 +27,7 @@ export async function GET() {
           return {
             id: r.id,
             name: r.name,
-            theme: parsed.theme || '',
+            theme: getReviewTheme(r.name || '', parsed.theme || ''),
             rating: parsed.rating || 5,
             review: parsed.comment || '',
             month: parsed.month || '',
@@ -60,8 +61,15 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const { name, email, review, theme, rating, month, year } = body;
+    const cleanTheme = typeof theme === 'string' ? theme.trim() : '';
 
-    if (!name || !review) {
+    if (
+      typeof name !== 'string' ||
+      typeof review !== 'string' ||
+      !name.trim() ||
+      !review.trim() ||
+      !reviewTopics.some((topic) => topic === cleanTheme)
+    ) {
       return NextResponse.json({ error: 'Будь ласка, заповніть усі поля.' }, { status: 400 });
     }
 
@@ -69,7 +77,7 @@ export async function POST(req: Request) {
 
     // Construct the structured JSON string to store in the 'review' text column
     const reviewData = {
-      theme: theme ? theme.trim() : '',
+      theme: cleanTheme,
       rating: typeof rating === 'number' ? rating : 5,
       comment: review.trim(),
       month: month ? month.trim() : '',
